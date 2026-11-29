@@ -209,7 +209,8 @@ local function timer_cb()
     return
   end
 
-  local fd = assert(Path.open_file(logfile, Path.open_mode('644')), ('Unable to open logfile: `%s`'):format(logfile))
+  local fd =
+    assert(vim.uv.fs_open(logfile, 'w', Path.open_mode('644')), ('Unable to open logfile: `%s`'):format(logfile))
   assert(vim.uv.fs_ftruncate(fd, 0), ('`%s` could not be cleared'):format(Util.strip_slash(logfile, ':~')))
 
   vim.notify(('(project.util.log.timer_cb): `%s` has been cleared'):format(Util.strip_slash(logfile, ':~')), INFO)
