@@ -273,12 +273,11 @@ function M.root_included(dir)
         end
       end
 
-      local matches = match(dir, pattern)
-      if not matches then
+      if match(dir, pattern) then
+        if not excluded then
+          return dir, ('pattern %s'):format(pattern)
+        end
         break
-      end
-      if not excluded then
-        return dir, ('pattern %s'):format(pattern)
       end
     end
 
