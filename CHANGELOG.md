@@ -1,5 +1,9 @@
 # Changelog
 
+## [v6.6.1-1](https://github.com/DrKJeff16/project.nvim/tree/v6.6.1-1) (2026-12-02)
+
+[Full Changelog](https://github.com/DrKJeff16/project.nvim/compare/v6.6.0-1...v6.6.1-1)
+
 ## [v6.6.0-1](https://github.com/DrKJeff16/project.nvim/tree/v6.6.0-1) (2026-11-29)
 
 [Full Changelog](https://github.com/DrKJeff16/project.nvim/compare/v6.5.0-1...v6.6.0-1)
