@@ -7,13 +7,13 @@
 [![Last LuaRocks Release](https://img.shields.io/luarocks/v/drkjeff16/project.nvim?style=flat-square&logo=lua&logoColor=white&labelColor=000080)](https://luarocks.org/modules/drkjeff16/project.nvim)
 
 > [!IMPORTANT]
-> **This plugin is not using AI for development.**
+> _**This plugin does not use AI for its development.**_
 
 `project.nvim` is a [Neovim](https://neovim.io/) plugin to automatically set your current working directory (`cwd`)
 to the current project root. It allows users to navigate through, rename, _"bookmark"_ and/or discard
 their projects, all stored in a JSON history file, stored wherever you choose.
 
-This plugin is an improved, actively maintained, up-to-date fork of [ahmedkhalf/project.nvim](https://github.com/ahmedkhalf/project.nvim).
+This plugin is an improved, actively maintained, [up-to-date fork](https://github.com/ahmedkhalf/project.nvim/pull/158) of [ahmedkhalf/project.nvim](https://github.com/ahmedkhalf/project.nvim).
 
 You can check some sample videos in [`EXAMPLES.md`](https://github.com/DrKJeff16/project.nvim/blob/main/EXAMPLES.md).
 
@@ -23,7 +23,7 @@ https://github.com/user-attachments/assets/0e10c4e8-f930-47a0-9058-956622e8f547
 
 ## Features
 
-- **(NEW!)** Integration with [xieyonn/spinner.nvim](https://github.com/xieyonn/spinner.nvim)
+- Integration with [xieyonn/spinner.nvim](https://github.com/xieyonn/spinner.nvim)
 - Supports project root detection using `git`
 - Automatically sets the current working directory to the project root directory using pattern matching (LSP optionally)
 - Projects can be assigned a name ([`:Project history rename [...]`](#project-history-clearrename-pathtoproject-pathtoproject))
@@ -40,14 +40,14 @@ https://github.com/user-attachments/assets/0e10c4e8-f930-47a0-9058-956622e8f547
 This plugin supports the following plugins:
 
 - [`oil.nvim`](https://github.com/stevearc/oil.nvim)
-- `lualine.nvim` ([Read More](#lualine))
-- `telescope.nvim` ([Read More](#telescope))
 - `fzf-lua` ([Read More](#project-fzf-lua))
-- `nvim-tree.lua` ([Read More](#nvim-tree))
-- `neo-tree` ([Read More](#neo-tree))
+- `lualine.nvim` ([Read More](#lualine))
 - `mini.starter` ([Read More](#ministarter))
+- `neo-tree` ([Read More](#neo-tree))
+- `nvim-tree.lua` ([Read More](#nvim-tree))
 - `picker.nvim` ([Read More](#pickernvim))
 - `snacks.nvim` ([Read More](#snacksnvim))
+- `telescope.nvim` ([Read More](#telescope))
 
 ---
 
@@ -78,14 +78,17 @@ This plugin supports the following plugins:
 
 ## Installation
 
-Requirements:
+**Requirements**
 
 - Neovim `>=v0.11`
 - [fd](https://github.com/sharkdp/fd) **(REQUIRED FOR SESSION MANAGEMENT)**
-- [xieyonn/spinner.nvim](https://github.com/xieyonn/spinner.nvim) **(OPTIONAL, NEEDED FOR SPINNER INTEGRATION)**
-- [ibhagwan/fzf-lua](https://github.com/ibhagwan/fzf-lua) **(OPTIONAL, RECOMMENDED)**
-- [wsdjeg/picker.nvim](https://github.com/wsdjeg/picker.nvim) **(OPTIONAL, RECOMMENDED)**
-- [nvim-telescope/telescope.nvim](https://github.com/nvim-telescope/telescope.nvim) **(OPTIONAL, RECOMMENDED)**
+
+**Optional Dependencies**
+
+- [xieyonn/spinner.nvim](https://github.com/xieyonn/spinner.nvim) **(NEEDED FOR SPINNER INTEGRATION)**
+- [ibhagwan/fzf-lua](https://github.com/ibhagwan/fzf-lua) **(RECOMMENDED)**
+- [wsdjeg/picker.nvim](https://github.com/wsdjeg/picker.nvim) **(RECOMMENDED)**
+- [nvim-telescope/telescope.nvim](https://github.com/nvim-telescope/telescope.nvim) **(RECOMMENDED)**
   - [nvim-telescope/telescope-file-browser.nvim](https://github.com/nvim-telescope/telescope-file-browser.nvim) **(OPTIONAL DEPENDENCY)**
 
 Use any plugin manager of your choosing.
@@ -94,7 +97,7 @@ Use any plugin manager of your choosing.
 > If you want to add instructions for your plugin manager of preference please raise a [blank issue](https://github.com/DrKJeff16/project.nvim/issues/new?template=BLANK_ISSUE).
 
 <details>
-<summary>vim-plug</summary>
+<summary><a href="https://github.com/junegunn/vim-plug">vim-plug</a></summary>
 
 ```vim
 if has('nvim-0.11')
@@ -114,13 +117,15 @@ endif
 
 </details>
 <details>
-<summary>lazy.nvim</summary>
+<summary><a href="https://github.com/folke/lazy.nvim">lazy.nvim</a></summary>
 
 ```lua
 {
   'DrKJeff16/project.nvim',
+  cond = vim.fn.executable('fd') == 1 or vim.fn.executable('fdfind') == 1,
   dependencies = { -- OPTIONAL. Choose any of the following
     'nvim-telescope/telescope.nvim',
+    'nvim-telescope/telescope-file-browser.nvim',
     'wsdjeg/picker.nvim',
     'folke/snacks.nvim',
     'ibhagwan/fzf-lua',
@@ -135,9 +140,11 @@ If you wish to lazy-load this plugin:
 ```lua
 {
   'DrKJeff16/project.nvim',
-  cmd = { 'Project' }, -- Lazy-load by commands
+  cmd = 'Project', -- Lazy-load by user command
+  cond = vim.fn.executable('fd') == 1 or vim.fn.executable('fdfind') == 1,
   dependencies = { -- OPTIONAL. Choose any of the following
     'nvim-telescope/telescope.nvim',
+    'nvim-telescope/telescope-file-browser.nvim',
     'wsdjeg/picker.nvim',
     'folke/snacks.nvim',
     'ibhagwan/fzf-lua',
@@ -149,7 +156,7 @@ If you wish to lazy-load this plugin:
 
 </details>
 <details>
-<summary>pckr.nvim</summary>
+<summary><a href="https://github.com/lewis6991/pckr.nvim">pckr.nvim</a></summary>
 
 ```lua
 require('pckr').add({
@@ -157,29 +164,7 @@ require('pckr').add({
     'DrKJeff16/project.nvim',
     requires = { -- OPTIONAL. Choose any of the following
       'nvim-telescope/telescope.nvim',
-      'wsdjeg/picker.nvim',
-      'folke/snacks.nvim',
-      'ibhagwan/fzf-lua',
-      'xieyonn/spinner.nvim',
-    },
-    config = function()
-      require('project').setup()
-    end,
-  }
-})
-```
-
-</details>
-<details>
-<summary>nvim-plug</summary>
-
-```lua
-require('plug').add({
-  {
-    'DrKJeff16/project.nvim',
-    depends = { -- OPTIONAL
-      'nvim-lua/plenary.nvim',
-      'nvim-telescope/telescope.nvim',
+      'nvim-telescope/telescope-file-browser.nvim',
       'wsdjeg/picker.nvim',
       'folke/snacks.nvim',
       'ibhagwan/fzf-lua',
@@ -194,15 +179,38 @@ require('plug').add({
 
 </details>
 <details>
-<summary>paq-nvim</summary>
+<summary><a href="https://github.com/wsdjeg/nvim-plug">nvim-plug</a></summary>
 
 ```lua
-local paq = require('paq')
-paq({
+require('plug').add({
+  {
+    'DrKJeff16/project.nvim',
+    depends = { -- OPTIONAL
+      'nvim-telescope/telescope.nvim',
+      'nvim-telescope/telescope-file-browser.nvim',
+      'wsdjeg/picker.nvim',
+      'folke/snacks.nvim',
+      'ibhagwan/fzf-lua',
+      'xieyonn/spinner.nvim',
+    },
+    config = function()
+      require('project').setup()
+    end,
+  },
+})
+```
+
+</details>
+<details>
+<summary><a href="https://github.com/savq/paq-nvim">paq-nvim</a></summary>
+
+```lua
+require('paq')({
   'DrKJeff16/project.nvim',
 
-   -- OPTIONAL. Choose any of the following
+  -- OPTIONAL. Choose any of the following
   'nvim-telescope/telescope.nvim',
+  'nvim-telescope/telescope-file-browser.nvim',
   'wsdjeg/picker.nvim',
   'folke/snacks.nvim',
   'ibhagwan/fzf-lua',
@@ -220,6 +228,7 @@ return {
   version = 'main',
   dependencies = { -- OPTIONAL
     'nvim-telescope/telescope.nvim',
+    'nvim-telescope/telescope-file-browser.nvim',
     'wsdjeg/picker.nvim',
     'folke/snacks.nvim',
     'ibhagwan/fzf-lua',
@@ -241,11 +250,12 @@ vim.pack.add({
   { src = 'https://github.com/DrKJeff16/project.nvim' },
 
   -- OPTIONAL
-  { src = 'nvim-telescope/telescope.nvim' },
-  { src = 'wsdjeg/picker.nvim' },
-  { src = 'folke/snacks.nvim' },
-  { src = 'ibhagwan/fzf-lua' },
-  { src = 'xieyonn/spinner.nvim' },
+  { src = 'https://github.com/nvim-telescope/telescope.nvim' },
+  { src = 'https://github.com/nvim-telescope/telescope-file-browser.nvim' },
+  { src = 'https://github.com/wsdjeg/picker.nvim' },
+  { src = 'https://github.com/folke/snacks.nvim' },
+  { src = 'https://github.com/ibhagwan/fzf-lua' },
+  { src = 'https://github.com/xieyonn/spinner.nvim' },
 })
 
 require('project').setup()
@@ -277,8 +287,7 @@ require('project').setup()
 <details>
 <summary><b><ins>Click here to view the setup defaults</ins></b></summary>
 
-You can find these in [`config/defaults.lua`](https://github.com/DrKJeff16/project.nvim/blob/main/lua/project/config/defaults.lua).
-By default, `setup()` loads with the following options:
+You can find these in [`config/defaults.lua`](https://github.com/DrKJeff16/project.nvim/blob/main/lua/project/config/defaults.lua). By default, `setup()` loads with the following options:
 
 ```lua
 {
@@ -645,7 +654,7 @@ You can add the `project.nvim` component to your statusline using `lualine.nvim`
 ```lua
 lualine_b = {
   {
-    "project",
+    'project',
 
     -- Can be:
     -- - `'short'`         - Only shows the basename of the project root directory
@@ -659,7 +668,7 @@ lualine_b = {
     no_project = 'N/A',
 
     -- The separator
-    separator = " ",
+    separator = ' ',
 
     -- Optional table of two strings set as enclosing characters.
     -- Set to `nil` to disable it
@@ -668,7 +677,7 @@ lualine_b = {
     --      `enclose_pair = { '<', ']' }` ==> `<<YOUR_PROJECT>]`
     --      `enclose_pair = { nil, 'a' }` ==> `<YOUR_PROJECT>a`
     enclose_pair = nil,
-  }
+  },
 }
 ```
 
@@ -720,13 +729,13 @@ You can also configure the picker when calling `require('telescope').setup()`. *
 require('telescope').setup({
   extensions = {
     projects = {
-      prompt_prefix = "󱎸  ",
-      layout_strategy = "horizontal",
+      prompt_prefix = '󱎸  ',
+      layout_strategy = 'horizontal',
       layout_config = {
-        anchor = "N",
+        anchor = 'N',
         height = 0.25,
         width = 0.6,
-        prompt_position = "bottom",
+        prompt_position = 'bottom',
       },
     },
   },
@@ -759,8 +768,10 @@ If you use [`nvim-mini/mini.starter`](https://github.com/nvim-mini/mini.starter)
 require('mini.starter').setup({
   evaluate_single = true,
   items = {
-    { name = 'Projects', action = 'Project', section = 'Projects' }, -- Runs `:Project`
-    { name = 'Recent Projects', action = 'Project recents', section = 'Projects' }, -- `:Project recents`
+    { name = 'Project Menu', action = 'Project', section = 'project.nvim' },
+    { name = 'Recent Projects', action = 'Project recents', section = 'project.nvim' },
+    { name = 'New Project', action = 'Project add', section = 'project.nvim' },
+    { name = 'View Historyfile', action = 'Project history', section = 'project.nvim' },
     -- Other items...
   },
 })
@@ -783,7 +794,7 @@ require('project').setup({
 
     -- Show hidden files
     hidden = false,
-  }
+  },
 })
 ```
 
