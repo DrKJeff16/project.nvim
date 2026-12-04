@@ -4,21 +4,15 @@ local Util = require('project.util')
 
 local float = nil ---@type Project.ConfigLoc|nil|?
 local detection_methods = {} ---@type ('lsp'|'pattern'|'git')[]
+local options = require('project.config.defaults'):new()
 
 ---@class Project.Config
 ---@field defaults ProjectDefaults
+---@field get fun(): options: ProjectDefaults
+---@field get_config fun(): config: string
+---@field get_defaults fun(): defaults: ProjectDefaults
+---@field get_detection_methods fun(): detection_methods: ('lsp'|'pattern'|'git')[]
 local M = {}
-
----@generic T: table, F
----@param t T
----@param k any
----@param fallback F
----@return F fallback
-local function get(t, k, fallback)
-  return Util.get(t, k, function()
-    return Util.rawset(t, k, fallback)
-  end, true)
-end
 
 setmetatable(M, {
   __index = function(self, k) ---@param self Project.Config
@@ -31,26 +25,45 @@ setmetatable(M, {
       return
     end
 
+    ---@generic T: table, F
+    ---@param t T
+    ---@param key any
+    ---@param fallback F
+    ---@return F|unknown fallback
+    local function get(t, key, fallback)
+      return Util.get(t, key, function()
+        return Util.rawset(t, key, fallback)
+      end, true)
+    end
+
     if Util.mod_exists('project.config.' .. k, true) then
       return get(self, k, require('project.config.' .. k))
     end
+    if k == 'get' then
+      return get(self, k, function()
+        return options
+      end)
+    end
+    if k == 'get_config' then
+      return get(self, k, function()
+        assert(vim.g.project_setup == 1, '`project.nvim` is not set up')
+        local opts = options:_get_no_mt()
+        table.sort(opts)
+        return vim.inspect(opts)
+      end)
+    end
+    if k == 'get_defaults' then
+      return get(self, k, function()
+        return self.defaults:new()
+      end)
+    end
+    if k == 'get_detection_methods' then
+      return get(self, k, function()
+        return detection_methods
+      end)
+    end
   end,
 })
-
----Get the default options for configuring `project`.
---- ---
----@return ProjectDefaults defaults
----@nodiscard
-function M.get_defaults()
-  return M.defaults:new()
-end
-
-local options = M.get_defaults()
-
----@return ProjectDefaults options
-function M.get()
-  return options
-end
 
 ---@param k string|table<string, any>
 ---@param v any
@@ -70,12 +83,6 @@ function M.set(k, v)
   end
 end
 
----@return ('lsp'|'pattern'|'git')[] detection_methods
----@nodiscard
-function M.get_detection_methods()
-  return detection_methods
-end
-
 ---The function called when running `require('project').setup()`.
 --- ---
 ---@param opts ProjectOpts The `project.nvim` config options.
@@ -93,11 +100,12 @@ function M.setup(opts)
 
   ---CREDITS: https://github.com/ahmedkhalf/project.nvim/pull/111
   if options.enable_autochdir ~= nil then
+    assert(type(options.enable_autochdir) == 'boolean', 'Invalid type for `enable_autochdir`')
     vim.o.autochdir = options.enable_autochdir
   end
 
   Util.path.datapath = options.history.save_dir
-  Util.path.projectpath = Util.path.join(options.history.save_dir, 'project_nvim')
+  Util.path.projectpath = Util.path.join(Util.path.datapath, 'project_nvim')
 
   -- WARN: THIS GOES FIRST!!!!
   if not (Util.path.exists(Util.path.projectpath) or pcall(Util.path.mkdir, Util.path.projectpath, nil, true)) ~= 1 then
@@ -180,15 +188,6 @@ function M.setup(opts)
   })
 end
 
----@return string config
----@nodiscard
-function M.get_config()
-  assert(vim.g.project_setup == 1, '`project.nvim` is not set up')
-  local opts = options:_get_no_mt()
-  table.sort(opts)
-  return vim.inspect(opts)
-end
-
 function M.open_win()
   if float then
     return
@@ -249,11 +248,7 @@ function M.close_win()
 end
 
 function M.toggle_win()
-  if not float then
-    M.open_win()
-  else
-    M.close_win()
-  end
+  (float and M.close_win or M.open_win)()
 end
 
 return M
