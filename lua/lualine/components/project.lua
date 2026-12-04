@@ -1,4 +1,4 @@
----@class LuaLine.Super
+---@class Lualine.Super
 ---@field private _reset_components function
 ---@field apply_highlights function
 ---@field apply_icon function
@@ -29,28 +29,28 @@
 ---@field options table
 ---@field section string
 
----@class Project.LuaLine
+---@class Project.Lualine
 ---@field private __is_lualine_component boolean
 ---@field color_active_hl ColorActiveHl
----@field options Project.LuaLineDefaults
----@field protected super LuaLine.Super
+---@field options Project.LualineDefaults
+---@field protected super Lualine.Super
 local M = require('lualine.component'):extend()
 
----@class Project.LuaLineOpts
+---@class Project.LualineOpts
 ---@field enclose_pair? { [1]?: string, [2]?: string }|nil
 ---@field format? 'short'|'full'|'full_expanded'|'name'
 ---@field no_project? string
 ---@field separator? string
 
----@class Project.LuaLineDefaults: Project.LuaLineOpts
+---@class Project.LualineDefaults: Project.LualineOpts
 ---@field enclose_pair { [1]?: string, [2]?: string }|nil|?
 ---@field format 'short'|'full'|'full_expanded'|'name'
 ---@field no_project string
 ---@field separator string
 local defaults = { enclose_pair = nil, format = 'name', no_project = '', separator = ' ' }
 
----@param options Project.LuaLineOpts
----@overload fun(self: Project.LuaLine)
+---@param options Project.LualineOpts
+---@overload fun(self: Project.Lualine)
 function M:init(options)
   if not package.loaded['project'] or vim.g.project_setup ~= 1 then
     return
