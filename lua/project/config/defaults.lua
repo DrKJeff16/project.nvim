@@ -237,8 +237,9 @@ end
 function D:expand_excluded()
   Util.validate({ exclude_dirs = { self.exclude_dirs, { 'table', 'nil' }, true } })
   self.exclude_dirs = self.exclude_dirs or vim.deepcopy(DEFAULTS.exclude_dirs)
+
   for i, v in ipairs(self.exclude_dirs) do
-    self.exclude_dirs[i] = Util.rstrip('\\', Util.strip_slash(v))
+    self.exclude_dirs[i] = Util.strip_slash(v)
   end
 end
 
