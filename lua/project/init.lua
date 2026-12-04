@@ -59,7 +59,6 @@ setmetatable(M, {
     if Util.mod_exists('project.' .. k, true) and k ~= 'init' then
       return get(self, k, require('project.' .. k))
     end
-
     if k == 'current_root' then
       return get(self, k, self.core.get_project_root)
     end
@@ -96,7 +95,7 @@ setmetatable(M, {
     if k == 'setup' then
       return get(self, k, self.config.setup)
     end
-    if self.popup[k] then
+    if self.popup[k] ~= nil then
       return get(self, k, self.popup[k])
     end
   end,
@@ -180,7 +179,7 @@ function M.add_root_patterns(patterns)
   elseif type(patterns) == 'string' and patterns ~= '' and not vim.list_contains(pats, patterns) then
     table.insert(pats, patterns)
     M.config.set('patterns', pats)
-  else
+  elseif type(patterns) == 'table' then
     assert(vim.islist(patterns), 'Patterns table is not a list')
     for _, pat in ipairs(patterns) do
       if type(pat) == 'string' then

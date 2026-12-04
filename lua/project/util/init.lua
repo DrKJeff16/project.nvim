@@ -85,7 +85,7 @@ end
 ---@nodiscard
 function M.strip_slash(path, mods)
   M.validate({
-    path = { path, { 'string', 'nil' }, true },
+    path = { path, { 'string' } },
     mods = { mods, { 'string', 'nil' }, true },
   })
 
@@ -141,7 +141,7 @@ function M.only_has_chars(s, chars, extra_allowed)
       table.insert(ch_list, '\n')
     end
 
-    res = true
+    ch_list, res = M.dedup(ch_list), true
     for _, c in ipairs(vim.split(s, '', { trimempty = false })) do
       if not vim.list_contains(ch_list, c) then
         res = false
@@ -161,29 +161,28 @@ function M.same_type_list(list, t)
     list = { list, { 'table' } },
     t = { t, { 'string' } },
   })
-
   assert(
     t ~= nil and vim.list_contains({ 'boolean', 'userdata', 'string', 'function', 'number', 'thread', 'table' }, t),
     ('Invalid type `%s`'):format(t)
   )
 
-  if not vim.islist(list) then
-    return false
-  end
-
   local res = false
-  for _, v in ipairs(list) do
-    res = type(v) == t
-    if not res then
-      break
+  if not vim.islist(list) then
+    res = false
+  else
+    for _, v in ipairs(list) do
+      res = type(v) == t
+      if not res then
+        break
+      end
     end
   end
   return res
 end
 
----@overload fun(option: string|vim.wo|vim.bo, param: 'scope', param_value: 'local'|'global'): value: unknown
----@overload fun(option: string|vim.wo|vim.bo, param: 'ft', param_value: string): value: unknown
----@overload fun(option: string|vim.wo|vim.bo, param: 'buf'|'win', param_value: integer): value: unknown
+---@overload fun(option: string, param: 'scope', param_value: 'local'|'global'): value: unknown
+---@overload fun(option: string, param: 'ft', param_value: string): value: unknown
+---@overload fun(option: string, param: 'buf'|'win', param_value: integer): value: unknown
 ---@nodiscard
 function M.optget(option, param, param_value)
   M.validate({
@@ -215,9 +214,9 @@ function M.optget(option, param, param_value)
   return vim.api.nvim_get_option_value(option, { [param] = param_value })
 end
 
----@overload fun(option: string|vim.wo|vim.bo, value: any, param: 'scope', param_value: 'local'|'global')
----@overload fun(option: string|vim.wo|vim.bo, value: any, param: 'ft', param_value: string)
----@overload fun(option: string|vim.wo|vim.bo, value: any, param: 'buf'|'win', param_value: integer)
+---@overload fun(option: string, value: any, param: 'scope', param_value: 'local'|'global')
+---@overload fun(option: string, value: any, param: 'ft', param_value: string)
+---@overload fun(option: string, value: any, param: 'buf'|'win', param_value: integer)
 function M.optset(option, value, param, param_value)
   M.validate({
     option = { option, { 'string' } },
