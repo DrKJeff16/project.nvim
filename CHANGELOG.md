@@ -1,5 +1,9 @@
 # Changelog
 
+## [v6.6.2-1](https://github.com/DrKJeff16/project.nvim/tree/v6.6.2-1) (2026-12-04)
+
+[Full Changelog](https://github.com/DrKJeff16/project.nvim/compare/v6.6.1-1...v6.6.2-1)
+
 ## [v6.6.1-1](https://github.com/DrKJeff16/project.nvim/tree/v6.6.1-1) (2026-12-02)
 
 [Full Changelog](https://github.com/DrKJeff16/project.nvim/compare/v6.6.0-1...v6.6.1-1)
@@ -38,7 +42,7 @@
 
 **Implemented enhancements:**
 
-- feat\(spinner\): add support for spinner.nvim [\#80](https://github.com/DrKJeff16/project.nvim/pull/80) ([DrKJeff16](https://github.com/DrKJeff16))
+- feat\(spinner\): add support for `xieyonn/spinner.nvim` [\#80](https://github.com/DrKJeff16/project.nvim/pull/80) ([DrKJeff16](https://github.com/DrKJeff16))
 
 ## [v6.2.1-1](https://github.com/DrKJeff16/project.nvim/tree/v6.2.1-1) (2026-09-12)
 
@@ -92,15 +96,11 @@
 
 [Full Changelog](https://github.com/DrKJeff16/project.nvim/compare/v5.0.1-1...v5.1.0-1)
 
-**Fixed bugs:**
-
-- Snacks not installed.... [\#70](https://github.com/DrKJeff16/project.nvim/issues/70)
-
 ## [v5.0.1-1](https://github.com/DrKJeff16/project.nvim/tree/v5.0.1-1) (2026-06-16)
 
 [Full Changelog](https://github.com/DrKJeff16/project.nvim/compare/v5.0.0-1...v5.0.1-1)
 
-**Merged pull requests:**
+**Implemented enhancements:**
 
 - Fix error intermitent error message due to missing arguments [\#75](https://github.com/DrKJeff16/project.nvim/pull/75) ([bltavares](https://github.com/bltavares))
 
@@ -145,6 +145,7 @@
 - dummy project entry in setup patterns options [\#66](https://github.com/DrKJeff16/project.nvim/issues/66)
 - fix\(core\)!: only store session projects with opened buffers [\#68](https://github.com/DrKJeff16/project.nvim/pull/68) ([DrKJeff16](https://github.com/DrKJeff16))
 - feat!: new `custom_projects` option \(closes \#66\) [\#67](https://github.com/DrKJeff16/project.nvim/pull/67) ([DrKJeff16](https://github.com/DrKJeff16))
+- fix\(windows\): fix additional verify\_owner calls not early returning [\#64](https://github.com/DrKJeff16/project.nvim/pull/64) ([tkappedev](https://github.com/tkappedev))
 
 **Fixed bugs:**
 
@@ -152,10 +153,6 @@
 - \[BUG\] Util.dedup causes null entries in historyfile [\#62](https://github.com/DrKJeff16/project.nvim/issues/62)
 - \[BUG\]: nil `recent_projects` in `find_entry()` triggers errors [\#60](https://github.com/DrKJeff16/project.nvim/issues/60)
 - \[BUG\] Race condition when multiple session open [\#58](https://github.com/DrKJeff16/project.nvim/issues/58)
-
-**Merged pull requests:**
-
-- fix\(windows\): fix additional verify\_owner calls not early returning [\#64](https://github.com/DrKJeff16/project.nvim/pull/64) ([tkappedev](https://github.com/tkappedev))
 
 ## [v3.5.1-1](https://github.com/DrKJeff16/project.nvim/tree/v3.5.1-1) (2026-05-13)
 
@@ -193,7 +190,7 @@
 
 [Full Changelog](https://github.com/DrKJeff16/project.nvim/compare/v3.1.0-1...v3.2.0-1)
 
-**Fixed bugs:**
+**Implemented enhancements:**
 
 - fix: initialize new historyfile with empty array [\#61](https://github.com/DrKJeff16/project.nvim/pull/61) ([tkappedev](https://github.com/tkappedev))
 
@@ -201,7 +198,7 @@
 
 [Full Changelog](https://github.com/DrKJeff16/project.nvim/compare/v3.0.1-1...v3.1.0-1)
 
-**Fixed bugs:**
+**Implemented enhancements:**
 
 - fix\(history\): attempt to fix race condition bug \(closes \#58\) [\#59](https://github.com/DrKJeff16/project.nvim/pull/59) ([DrKJeff16](https://github.com/DrKJeff16))
 
@@ -254,10 +251,13 @@
 
 [Full Changelog](https://github.com/DrKJeff16/project.nvim/compare/v1.0.1-1...v1.0.2-1)
 
+**Implemented enhancements:**
+
+- feat\(snacks\): keep default prompt [\#48](https://github.com/DrKJeff16/project.nvim/pull/48) ([8LWXpg](https://github.com/8LWXpg))
+
 **Merged pull requests:**
 
 - docs\(contributor\): contributors readme action update [\#49](https://github.com/DrKJeff16/project.nvim/pull/49) ([github-actions[bot]](https://github.com/apps/github-actions))
-- feat\(snacks\): keep default prompt [\#48](https://github.com/DrKJeff16/project.nvim/pull/48) ([8LWXpg](https://github.com/8LWXpg))
 
 ## [v1.0.1-1](https://github.com/DrKJeff16/project.nvim/tree/v1.0.1-1) (2026-02-11)
 
@@ -355,10 +355,13 @@
 
 [Full Changelog](https://github.com/DrKJeff16/project.nvim/compare/v0.3.0-1...v0.3.1-1)
 
+**Fixed bugs:**
+
+- fix: guard against no roots found [\#37](https://github.com/DrKJeff16/project.nvim/pull/37) ([perrin4869](https://github.com/perrin4869))
+
 **Merged pull requests:**
 
 - docs\(contributor\): contributors readme action update [\#38](https://github.com/DrKJeff16/project.nvim/pull/38) ([github-actions[bot]](https://github.com/apps/github-actions))
-- fix: guard against no roots found [\#37](https://github.com/DrKJeff16/project.nvim/pull/37) ([perrin4869](https://github.com/perrin4869))
 
 ## [v0.3.0-1](https://github.com/DrKJeff16/project.nvim/tree/v0.3.0-1) (2026-01-05)
 
@@ -422,7 +425,7 @@
 
 [Full Changelog](https://github.com/DrKJeff16/project.nvim/compare/v0.1.9-1...v0.1.10-1)
 
-**Merged pull requests:**
+**Implemented enhancements:**
 
 - fix\(api\): normalize path for windows in Api.on\_buf\_enter [\#30](https://github.com/DrKJeff16/project.nvim/pull/30) ([tkappedev](https://github.com/tkappedev))
 
@@ -449,7 +452,7 @@
 
 **Fixed bugs:**
 
-- \[BUG\] `LspAttach` event is causing issues [\#24](https://github.com/DrKJeff16/project.nvim/issues/24)
+- \(FIXED\) \[BUG\] `LspAttach` event is causing issues [\#24](https://github.com/DrKJeff16/project.nvim/issues/24)
 
 ## [v0.1.5-1](https://github.com/DrKJeff16/project.nvim/tree/v0.1.5-1) (2025-11-01)
 
@@ -588,9 +591,9 @@
 
 [Full Changelog](https://github.com/DrKJeff16/project.nvim/compare/v0.0.13...v0.0.13-1)
 
-**Implemented enhancements:**
+**Fixed bugs:**
 
-- Automatic directory change breaks with special characters in path [\#11](https://github.com/DrKJeff16/project.nvim/issues/11)
+- \[BUG\]: Automatic directory change breaks with special characters in path [\#11](https://github.com/DrKJeff16/project.nvim/issues/11)
 
 ## [v0.0.13](https://github.com/DrKJeff16/project.nvim/tree/v0.0.13) (2025-09-02)
 
@@ -620,15 +623,11 @@
 
 [Full Changelog](https://github.com/DrKJeff16/project.nvim/compare/v0.0.2...v0.0.8)
 
-**Closed issues:**
-
-- \[BUG\]: Doesn't work on Windows [\#6](https://github.com/DrKJeff16/project.nvim/issues/6)
-
 ## [v0.0.2](https://github.com/DrKJeff16/project.nvim/tree/v0.0.2) (2025-08-09)
 
 [Full Changelog](https://github.com/DrKJeff16/project.nvim/compare/e0bbd8da7fa4026e6e1e39a53918356e89fd50dd...v0.0.2)
 
-**Implemented enhancements:**
+**Merged pull requests:**
 
 - chore: `.github/ISSUE_TEMPLATE/` maintenance. [\#2](https://github.com/DrKJeff16/project.nvim/pull/2) ([DrKJeff16](https://github.com/DrKJeff16))
 
