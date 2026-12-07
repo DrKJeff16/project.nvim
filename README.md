@@ -348,6 +348,15 @@ You can find these in [`config/defaults.lua`](https://github.com/DrKJeff16/proje
   -- Read the `Custom Projects` section below
   custom_projects = {},
 
+  -- When an unknown project is added, indicate how should that directory be named.
+  --
+  -- Possible options are:
+  --
+  -- - `'parent/dir'`: The default name will be `'parent_dir/project_dir'`
+  -- - `'dir'`: The default name will be `'project_dir'`
+  -- - A custom function in which the directory name is passed as an argument. Must return a string.
+  default_naming = 'parent/dir',
+
   -- If enabled, projects will ONLY change manually
   manual_mode = false,
 

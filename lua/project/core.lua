@@ -396,12 +396,16 @@ function M.set_pwd(opts)
         return val.path == dir
       end, { predicate = true })
     then
-      table.insert(session_projects, 1, {
-        name = custom_name
-          or Util.history.find_entry('recent', dir, 'name')
-          or Util.path.join(Util.strip_slash(dir, ':h:t'), Util.strip_slash(dir, ':t')),
-        path = dir,
-      })
+      custom_name = custom_name or Util.history.find_entry('recent', dir, 'name')
+      vim.print(custom_name)
+      if not custom_name then
+        local parent, basename = Util.strip_slash(dir, ':h:t'), Util.strip_slash(dir, ':t')
+        custom_name = type(config.default_naming) == 'string'
+            and (config.default_naming == 'parent/dir' and Util.path.join(parent, basename) or basename)
+          or assert(config.default_naming(dir), '`default_naming(dir)` does not return a value')
+      end
+      vim.print(custom_name)
+      table.insert(session_projects, 1, { name = custom_name, path = dir })
       Util.log.debug(('(project.core.set_pwd): Added project `%s` to the top of session list'):format(unexpand_dir))
     elseif #session_projects >= 1 then
       local idx = Util.history.find_entry('session', dir, 'index')

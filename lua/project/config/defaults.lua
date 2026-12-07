@@ -16,8 +16,8 @@ local TELESCOPE_MAPPING_OPS = {
 }
 
 local DEFAULTS = { ---@type ProjectConfigDefaults
-  before_attach = nil,
   custom_projects = {},
+  default_naming = 'parent/dir',
   different_owners = { allow = false, notify = true },
   disable_on = {
     bt = { 'help', 'nofile', 'nowrite', 'terminal' },
@@ -56,7 +56,6 @@ local DEFAULTS = { ---@type ProjectConfigDefaults
   },
   lsp = { enabled = true, ignore = {}, no_fallback = false, use_pattern_matching = false },
   manual_mode = false,
-  on_attach = nil,
   patterns = {
     '.git',
     '.github',
@@ -397,6 +396,7 @@ function D:verify()
   Util.validate({
     before_attach = { self.before_attach, { 'function', 'nil' }, true },
     custom_projects = { self.custom_projects, { 'table', 'nil' }, true },
+    default_naming = { self.default_naming, { 'string', 'function', 'nil' }, true },
     different_owners = { self.different_owners, { 'table', 'nil' }, true },
     disable_on = { self.disable_on, { 'table', 'nil' }, true },
     enable_autochdir = { self.enable_autochdir, { 'boolean', 'nil' }, true },
@@ -429,11 +429,16 @@ function D:verify()
   self:verify_fzf_lua()
   self:verify_telescope()
 
+  if type(self.default_naming) == 'string' then
+    assert(vim.list_contains({ 'parent/dir', 'dir' }, self.default_naming), 'Invalid value for `default_naming`')
+  end
+
   local keys = vim.tbl_keys(DEFAULTS) --[[@as string[]\]]
   vim.list_extend(keys, { 'on_attach', 'before_attach' })
+  keys = Util.dedup(keys)
 
   for k in pairs(self) do
-    if not vim.list_contains(Util.dedup(keys), k) then
+    if not vim.list_contains(keys, k) then
       self[k] = nil
     end
   end
@@ -455,7 +460,15 @@ function D:verify()
       if Util.path_exists(Util.strip_slash(v.path)) then
         table.insert(custom_projects, {
           path = Util.strip_slash(v.path),
-          name = v.name or Util.path.join(Util.strip_slash(v.path, ':h:t'), Util.strip_slash(v.path, ':t')),
+          name = v.name
+            or (
+              type(self.default_naming) == 'string'
+                and (self.default_naming == 'parent/dir' and Util.path.join(
+                  Util.strip_slash(v.path, ':h:t'),
+                  Util.strip_slash(v.path, ':t')
+                ) or Util.strip_slash(v.path, ':t'))
+              or assert(self.default_naming(v.path), 'Empty name for custom project')
+            ),
         })
       end
     end
