@@ -36,7 +36,7 @@ setmetatable(M, {
       end, true)
     end
 
-    if Util.mod_exists('project.config.' .. k, true) then
+    if Util.mod_exists('project.config.' .. k, true) and k ~= 'init' then
       return get(self, k, require('project.config.' .. k))
     end
     if k == 'get' then

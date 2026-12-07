@@ -97,6 +97,21 @@ Table of Contents                                                  *project.toc*
                                 Default: `{}` ~
 
 
+    • {default_naming}          (`'parent/dir'|'dir'|fun(dir: string): name: string`)
+                                When an unknown project is added, indicate
+                                how should that project be named
+
+                                Possible options are:
+
+                                - `'parent/dir'` ==> `'parent_dir/project_dir'`
+                                - `'dir'` ==> `'project_dir'`
+                                - A custom function in which the project's
+                                  path is passed as an argument.
+                                  Must return a string
+
+                                Default: `'parent/dir'` ~
+
+
     • {different_owners}        (|ProjectOpts.DifferentOwners|)
                                 Table of options used for control for
                                 detecting projects not owned

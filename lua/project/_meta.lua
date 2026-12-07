@@ -464,6 +464,17 @@
 ---Default: `{}`
 --- ---
 ---@field custom_projects? ProjectConfigHistoryEntry[]
+---When an unknown project is added, indicate how should that directory be named.
+---
+---Possible options are:
+---
+--- - `'parent/dir'`: The default name will be `'parent_dir/project_dir'`
+--- - `'dir'`: The default name will be `'project_dir'`
+--- - A custom function in which the directory name is passed as an argument. Must return a string.
+--- ---
+---Default: `'parent/dir'`
+--- ---
+---@field default_naming? 'parent/dir'|'dir'|fun(dir: string): name: string
 ---Table of options used for control for detecting projects not owned by the current user.
 --- ---
 ---@field different_owners? ProjectOpts.DifferentOwners
@@ -607,6 +618,7 @@
 ---@class (exact) ProjectConfigDefaults: ProjectOpts
 ---@field before_attach nil|fun(target_dir: string, method: string, bufnr?: integer)
 ---@field custom_projects ProjectConfigHistoryEntry[]
+---@field default_naming 'parent/dir'|'dir'|fun(dir: string): name: string
 ---@field different_owners ProjectDefaults.DifferentOwners
 ---@field disable_on ProjectDefaults.DisableOn
 ---@field enable_autochdir boolean
@@ -636,7 +648,7 @@
 ---@field _get_no_mt fun(self: ProjectDefaults): opts: ProjectConfigDefaults
 ---@field expand_excluded fun(self: ProjectDefaults)
 ---@field gen_methods fun(self: ProjectDefaults): methods: ('lsp'|'git'|'pattern')[]
----@field new fun(self: ProjectDefaults, opts?: ProjectOpts): defaults: ProjectDefaults
+---@field new (fun(self: ProjectDefaults, opts: ProjectOpts): defaults: ProjectDefaults)|(fun(self: ProjectDefaults): defaults: ProjectDefaults)
 ---@field verify fun(self: ProjectDefaults)
 ---@field verify_datapath fun(self: ProjectDefaults)
 ---@field verify_fzf_lua fun(self: ProjectDefaults)
