@@ -66,13 +66,24 @@ setmetatable(M, {
   end,
 })
 
+---@param bufnr integer
 ---@return string|nil|? dir
 ---@return string|nil|? name
+---@overload fun(): dir: string|nil|?, name: string|nil|?
 ---@nodiscard
-function M.find_git_root()
+function M.find_git_root(bufnr)
+  Util.validate({ bufnr = { bufnr, { 'number', 'nil' }, true } })
+
   if Util.executable('git') then
     local obj = vim
-      .system({ 'git', 'rev-parse', '--show-toplevel' }, { cwd = vim.uv.cwd() or vim.fn.getcwd(), text = true })
+      .system({ 'git', 'rev-parse', '--show-toplevel' }, {
+        cwd = vim.uv.cwd() or (vim.fs and vim.fs.dirname(
+          vim.api.nvim_buf_get_name(
+            (bufnr and Util.is_int(bufnr, bufnr >= 0)) and bufnr or vim.api.nvim_get_current_buf()
+          )
+        ) or vim.fn.getcwd()),
+        text = true,
+      })
       :wait()
     local root = (obj.code == 0 and obj.stdout)
         and Util.strip_slash(vim.split(obj.stdout, '\n', { trimempty = true })[1])
@@ -96,7 +107,9 @@ local SWITCH = {}
 function SWITCH.git(bufnr)
   Util.validate({ bufnr = { bufnr, { 'number', 'nil' }, true } })
 
-  local root, method = M.find_git_root()
+  local root, method =
+    M.find_git_root((bufnr and Util.is_int(bufnr, bufnr >= 0)) and bufnr or vim.api.nvim_get_current_buf())
+
   if root and method then
     return true, root, method
   end
