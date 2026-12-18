@@ -77,11 +77,11 @@ function M.find_git_root(bufnr)
   if Util.executable('git') then
     local obj = vim
       .system({ 'git', 'rev-parse', '--show-toplevel' }, {
-        cwd = vim.uv.cwd() or vim.fn.getcwd(
-          nil,
-          nil,
-          (bufnr and Util.is_int(bufnr, bufnr >= 0)) and bufnr or vim.api.nvim_get_current_buf()
-        ),
+        cwd = vim.uv.cwd() or (vim.fs and vim.fs.dirname(
+          vim.api.nvim_buf_get_name(
+            (bufnr and Util.is_int(bufnr, bufnr >= 0)) and bufnr or vim.api.nvim_get_current_buf()
+          )
+        ) or vim.fn.getcwd()),
         text = true,
       })
       :wait()
@@ -259,11 +259,10 @@ function M.find_lsp_root(bufnr)
   bufnr = (bufnr and Util.is_int(bufnr, bufnr >= 0)) and bufnr or vim.api.nvim_get_current_buf()
 
   local lsp_config = require('project.config').get().lsp
-  local ft = Util.optget('filetype', 'buf', bufnr)
   for _, client in ipairs(vim.lsp.get_clients({ bufnr = bufnr })) do
     local valid = (
       type(client.config.filetypes) == 'table'
-      and vim.list_contains(client.config.filetypes, ft)
+      and vim.list_contains(client.config.filetypes, vim.bo[bufnr].filetype)
       and not vim.list_contains(lsp_config.ignore, client.name)
       and client.config.root_dir
     )
