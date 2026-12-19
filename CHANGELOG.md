@@ -1,5 +1,18 @@
 # Changelog
 
+## [v6.7.0-1](https://github.com/DrKJeff16/project.nvim/tree/v6.7.0-1) (2026-12-19)
+
+[Full Changelog](https://github.com/DrKJeff16/project.nvim/compare/v6.6.2-1...v6.7.0-1)
+
+**Implemented enhancements:**
+
+- fix\(core\): avoid calling `getcwd()` with arguments \(closes \#87\) [\#88](https://github.com/DrKJeff16/project.nvim/pull/88) ([DrKJeff16](https://github.com/DrKJeff16))
+- feat: add option to customize how default names are created [\#86](https://github.com/DrKJeff16/project.nvim/pull/86) ([DrKJeff16](https://github.com/DrKJeff16))
+
+**Fixed bugs:**
+
+- \[BUG\] E118 from `getcwd()` in `find_git_root()` when the current directory no longer exists [\#87](https://github.com/DrKJeff16/project.nvim/issues/87)
+
 ## [v6.6.2-1](https://github.com/DrKJeff16/project.nvim/tree/v6.6.2-1) (2026-12-04)
 
 [Full Changelog](https://github.com/DrKJeff16/project.nvim/compare/v6.6.1-1...v6.6.2-1)
