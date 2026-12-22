@@ -3,11 +3,14 @@ repos:
     rev: v6.0.0
     hooks:
       - id: end-of-file-fixer
+        verbose: true
   - repo: https://github.com/Lucas-C/pre-commit-hooks
     rev: v1.5.6
     hooks:
       - id: remove-crlf
-      - id: forbid-crlf # Forbid files containing CRLF end-lines to be committed
+        verbose: true
+      - id: forbid-crlf
+        verbose: true
   - repo: local
     hooks:
       - id: make_lint
@@ -15,19 +18,20 @@ repos:
         language: system
         entry: |
           make lint
-        files: (lua|spec)/.*lua$
+        files: (lua|spec)/.*\.lua$
         verbose: true
       - id: make_check
         name: Run Selene
         language: system
         entry: |
           make check
-        files: lua/.*lua$
+        files: (lua|spec)/.*\.lua$
         verbose: true
       - id: make_docs
         name: Generate local help tags
         language: system
-        entry: make
+        entry: |
+          make
         files: doc/.*\.txt$
         verbose: true
 # vim: set ts=2 sts=2 sw=2 et ai si sta:
