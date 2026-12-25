@@ -31,7 +31,7 @@ repos:
         name: Generate local help tags
         language: system
         entry: |
-          make
+          make helptags
         files: doc/.*\.txt$
         verbose: true
 # vim: set ts=2 sts=2 sw=2 et ai si sta:

@@ -4,10 +4,10 @@ TAGS_CMD = $(CMD) -c 'helptags doc/' -c 'qa!'
 
 .PHONY: all check clean distclean helptags install-deps lint test
 
-all: helptags
+all: help
 
 check: ## Check using selene
-	@echo -e "Running selene...\n"
+	@printf "%s\n" "Running selene..."
 	@selene lua
 	@echo
 
@@ -18,12 +18,12 @@ distclean: clean ## Remove all the unnecessary junk
 	@rm -rf deps .ropeproject .mypy_cache
 
 help: ## Prints this help message
-	@echo -e "Usage: make [target]\n\nAvailable targets:"
+	@printf "%s\n" "Usage: make [target]" "" "Available targets:"
 	@awk 'BEGIN {FS = ":.*?## "} /^[a-zA-Z_-]+:.*?## / {printf "  %-15s %s\n", $$1, $$2}' $(MAKEFILE_LIST)
 	@echo
 
 helptags: ## Generate Vim helptags
-	@echo -e "Generating helptags...\n"
+	@printf "%s\n" "Generating helptags..."
 	@$(TAGS_CMD) > /dev/null 2>&1
 	@echo
 
@@ -33,12 +33,12 @@ install-deps: ## Install LuaRocks dependencies
 	@$(LUAROCKS_CMD) nlua
 
 lint: ## Lint using StyLua
-	@echo -e "Running StyLua...\n"
+	@printf "%s\n" "Running StyLua..."
 	@stylua .
 	@echo
 
 test: install-deps ## Run tests with busted
-	@echo -e "Running tests...\n"
+	@printf "%s\n" "Running tests..."
 	@busted spec
 	@echo
 # vim: set ts=4 sts=4 sw=0 noet ai si sta:
