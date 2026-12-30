@@ -376,20 +376,6 @@ function M.capitalize(str, use_dot, triggers)
   return new_str
 end
 
----Checks whether `data` is of type `t` or not.
----
----If `data` is `nil`, the function will always return `false`.
---- ---
----@param t type Any return value the `type()` function would return.
----@param data any The data to be type-checked.
----@return boolean correct_type
----@nodiscard
-function M.is_type(t, data)
-  M.validate({ t = { t, { 'string' } } })
-
-  return data ~= nil and type(data) == t
-end
-
 ---Reverses a given table.
 ---
 ---If the passed data is an empty table, it'll be returned as-is.
