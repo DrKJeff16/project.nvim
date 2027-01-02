@@ -1053,7 +1053,7 @@ require('project.extensions.snacks').pick()
 > [!IMPORTANT]
 > **This command works ONLY if you have `telescope.nvim` installed and loaded**
 
-A dynamicly enabled user command that runs the Telescope `projects` picker.
+A dynamically enabled user command that runs the Telescope `projects` picker.
 This is a shortcut for `:Telescope projects`.
 
 ---
